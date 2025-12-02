@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ism Familiya — Portfolio</title>
+<meta name="description" content="Ism Familiya ning shaxsiy portfolio sayti" />
+<style>
+  /* Basic reset */
+  * {box-sizing: border-box; margin:0; padding:0; font-family: Inter, system-ui, Arial, sans-serif}
+  :root{
+    --accent:#0f62fe;
+    --bg:#0f1724;
+    --card:#0b1220;
+    --muted:#9aa4b2;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  body{
+    background: linear-gradient(180deg,var(--bg), #071029);
+    color:#e6eef8;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:24px;
+  }
+
+  .container{ max-width:1100px; margin:0 auto; }
+
+  header{
+    display:flex; gap:18px; align-items:center; justify-content:space-between;
+    margin-bottom:28px;
+  }
+  .brand { display:flex; gap:14px; align-items:center; }
+  .logo{
+    width:64px; height:64px; border-radius:12px;
+    background:linear-gradient(135deg,var(--accent), #7c4dff);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px;
+    box-shadow: 0 6px 20px rgba(12,16,24,0.6);
+  }
+  nav a{ color:var(--muted); text-decoration:none; margin-left:18px; font-size:15px }
+  nav a:hover{ color:var(--accent); }
+
+  .hero{
+    display:grid; grid-template-columns: 1fr 360px; gap:24px; align-items:center;
+    margin-bottom:28px;
+  }
+
+  .intro{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    padding:22px; border-radius:12px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  }
+  .intro h1{ font-size:28px; margin-bottom:6px; }
+  .intro p.lead{ color:var(--muted); margin-bottom:14px; }
+  .cta{ display:flex; gap:10px; }
+  .btn{
+    background:var(--accent); color:white; padding:10px 14px; border-radius:10px;
+    text-decoration:none; font-weight:600;
+  }
+  .btn.secondary{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted) }
+
+  .profile-card{
+    background:var(--card); padding:18px; border-radius:12px; text-align:center;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  }
+  .profile-card img{ width:120px; height:120px; border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.04); margin-bottom:10px }
+
+  /* Projects grid */
+  .section{ margin-top:20px; }
+  .section h2{ font-size:20px; margin-bottom:10px; }
+  .grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card{
+    background:var(--glass); padding:14px; border-radius:12px; position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .card img{ width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:10px; display:block }
+  .card h3{ font-size:16px; margin-bottom:6px }
+  .card p{ color:var(--muted); font-size:14px; margin-bottom:10px }
+
+  .skills{ display:flex; gap:10px; flex-wrap:wrap }
+  .skill{ background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:999px; color:var(--muted); font-size:13px }
+
+  footer{ margin-top:28px; color:var(--muted); font-size:14px; text-align:center }
+
+  /* Modal */
+  .modal{
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(2,6,23,0.6); z-index:60; padding:20px;
+  }
+  .modal.open{ display:flex }
+  .modal .modal-box{ background:#08121a; padding:18px; border-radius:12px; max-width:900px; width:100% }
+  .close-btn{ background:transparent; border:0; color:var(--muted); font-size:16px; cursor:pointer; float:right }
+
+  /* Responsive */
+  @media (max-width:880px){
+    .hero{ grid-template-columns:1fr; }
+    nav{ display:none }
+  }
+
+  /* Tiny animations */
+  .card:hover{ transform:translateY(-6px); transition:transform .18s ease }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">IF</div>
+        <div>
+          <div style="font-weight:700">Ism Familiya</div>
+          <div style="font-size:13px; color:var(--muted)">Frontend developer • Designer • Creator</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Loyihalar</a>
+        <a href="#skills">Ko‘nikmalar</a>
+        <a href="#contact">Bog‘lanish</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <h1>Salom — men Ism Familiya, veb ishlab chiquvchiman.</h1>
+        <p class="lead">Men interaktiv va nozik dizaynli veb-saytlar yarataman. Bu yerda eng yaxshi loyihalarim, ko‘nikmalarim va bog‘lanish ma’lumotlarim mavjud.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">Loyihalarimni ko‘rish</a>
+          <a class="btn secondary" href="mailto:you@example.com">Xabar yozish</a>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong>Qisqacha:</strong>
+          <div class="skills" style="margin-top:8px">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+            <div class="skill">UI/UX</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Profil rasmi" />
+        <div style="font-weight:700; margin-bottom:6px">Ism Familiya</div>
+        <div style="color:var(--muted); font-size:14px; margin-bottom:10px">Frontend developer</div>
+        <div style="display:flex; gap:8px; justify-content:center">
+          <a class="btn" href="#contact">Kontakt</a>
+          <a class="btn secondary" href="#" onclick="downloadCV()">CV yuklab olish</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Loyihalar</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1400&auto=format&fit=crop" alt="Project 1"/>
+          <h3>Portfolio Web App</h3>
+          <p>Resume, loyihalar va kontaktlarni o‘z ichiga olgan responsive veb-ilova.</p>
+          <button class="btn" onclick="openModal(1)">Batafsil</button>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop" alt="Project 2"/>
+          <h3>E-commerce demo</h3>
+          <p>React + Stripe integratsiyalangan kichik onlayn do‘kon demo.</p>
+          <button class="btn" onclick="openModal(2)">Batafsil</button>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1526378725601-1f83c6f0f2d9?q=80&w=1400&auto=format&fit=crop" alt="Project 3"/>
+          <h3>UI kit & Design System</h3>
+          <p>Figma asosida yaratilgan komponent to‘plami va dokumentatsiya.</p>
+          <button class="btn" onclick="openModal(3)">Batafsil</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Ko‘nikmalar</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p class="muted">HTML, CSS, JavaScript, React, Next.js</p>
+        </div>
+        <div class="card">
+          <h3>Dizayn</h3>
+          <p class="muted">Figma, prototyping, responsive design</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Kontakt</h2>
+      <div class="card" style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
+        <div>
+          <p style="color:var(--muted)">Email: <strong>you@example.com</strong></p>
+          <p style="color:var(--muted)">Telefon: <strong>+998 90 123 45 67</strong></p>
+          <p style="color:var(--muted)">Manzil: Toshkent, O'zbekiston</p>
+        </div>
+        <div>
+          <a class="btn" href="mailto:you@example.com">Xabar</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Ism Familiya — Barcha huquqlar himoyalangan.
+    </footer>
+  </div>
+
+  <!-- Modal template -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <h3 id="modalTitle">Loyiha</h3>
+      <p id="modalDesc" style="color:var(--muted); margin-top:8px"></p>
+      <div style="margin-top:12px; display:flex; gap:8px">
+        <a id="modalLive" class="btn" href="#" target="_blank">Live demo</a>
+        <a id="modalCode" class="btn secondary" href="#" target="_blank">Kod</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Small JS for interactivity
+  document.getElementById('year').innerText = new Date().getFullYear();
+
+  function openModal(id){
+    const modal = document.getElementById('modal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    const title = {1:'Portfolio Web App',2:'E-commerce demo',3:'UI kit & Design System'}[id];
+    const desc = {
+      1:'React + Vite bilan yozilgan responsive portfolio. Kontakt form orqali email yuborish demo.',
+      2:'Kichik onlayn do‘kon prototipi — mahsulotlar, savat va to‘lov sahifasi demo.',
+      3:'Figma va komponentlar dokumentatsiyasi, reusable UI kit.'
+    }[id];
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = desc;
+    // misol linklar; o'zingizning loyihalaringizni kiriting
+    document.getElementById('modalLive').href = '#';
+    document.getElementById('modalCode').href = '#';
+  }
+
+  function closeModal(){
+    const modal = document.getElementById('modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+  }
+
+  function downloadCV(){
+    // Agar sizda CV fayli host qilinmagan bo'lsa, bu yerga o'zgartiring.
+    // Masalan: 'https://your-domain.com/files/your-cv.pdf'
+    window.open('https://example.com/your-cv.pdf','_blank');
+  }
+
+  // close modal on ESC
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal() })
+</script>
+</body>
+</html>
